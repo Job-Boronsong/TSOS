@@ -9,9 +9,10 @@ import { getGetMeQueryKey } from "@workspace/api-client-react";
 
 interface MouDialogProps {
   open: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
-export function MouDialog({ open }: MouDialogProps) {
+export function MouDialog({ open, onOpenChange }: MouDialogProps) {
   const [scrolledToBottom, setScrolledToBottom] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [accepting, setAccepting] = useState(false);
@@ -53,7 +54,7 @@ export function MouDialog({ open }: MouDialogProps) {
   }
 
   return (
-    <Dialog open={open} onOpenChange={() => {}}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className="max-w-3xl w-full max-h-[90vh] flex flex-col gap-0 p-0 overflow-hidden"
         onPointerDownOutside={e => e.preventDefault()}
@@ -214,13 +215,24 @@ export function MouDialog({ open }: MouDialogProps) {
               </Label>
             </div>
           )}
-          <Button
-            className="w-full"
-            disabled={!agreed || !scrolledToBottom || accepting}
-            onClick={handleAccept}
-          >
-            {accepting ? "Recording acceptance…" : "Accept & Continue"}
-          </Button>
+          <div className="flex flex-col-reverse gap-2 sm:flex-row">
+            <Button
+              type="button"
+              variant="outline"
+              className="sm:w-auto"
+              disabled={accepting}
+              onClick={() => onOpenChange(false)}
+            >
+              Close
+            </Button>
+            <Button
+              className="flex-1"
+              disabled={!agreed || !scrolledToBottom || accepting}
+              onClick={handleAccept}
+            >
+              {accepting ? "Recording acceptance…" : "Accept & Continue"}
+            </Button>
+          </div>
         </div>
       </DialogContent>
     </Dialog>

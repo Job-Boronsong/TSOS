@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/lib/auth";
 import { useIdleTimeout } from "@/lib/useIdleTimeout";
@@ -159,6 +159,7 @@ export function SchoolAdminLayout({ children, schoolSlug }: { children: ReactNod
   const [location] = useLocation();
   const { logout, session } = useAuth();
   const { toast } = useToast();
+  const [mouDismissed, setMouDismissed] = useState(false);
   const numericSchoolId = (session?.user as any)?.schoolId ?? null;
   const slug = schoolSlug || (session as any)?.school?.slug || "";
 
@@ -210,7 +211,7 @@ export function SchoolAdminLayout({ children, schoolSlug }: { children: ReactNod
   const schoolName = (session as any)?.school?.name ?? "School";
   const schoolLogoUrl = (session as any)?.school?.logoUrl as string | null | undefined;
   const mouAcceptedAt = (session?.user as any)?.mouAcceptedAt;
-  const showMouDialog = session && !mouAcceptedAt;
+  const showMouDialog = session && !mouAcceptedAt && !mouDismissed;
 
   return (
     <>
@@ -282,7 +283,12 @@ export function SchoolAdminLayout({ children, schoolSlug }: { children: ReactNod
           </div>
         </SidebarInset>
       </SidebarProvider>
-      <MouDialog open={!!showMouDialog} />
+      <MouDialog
+        open={!!showMouDialog}
+        onOpenChange={(open) => {
+          if (!open) setMouDismissed(true);
+        }}
+      />
       <SubscriptionExpiredGate schoolId={numericSchoolId} />
     </>
   );
