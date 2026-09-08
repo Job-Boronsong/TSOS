@@ -103,16 +103,16 @@ export interface Session {
   school?: School | null;
 }
 
-export type CreateSchoolBodyPlan = typeof CreateSchoolBodyPlan[keyof typeof CreateSchoolBodyPlan];
+export type SchoolInputPlan = typeof SchoolInputPlan[keyof typeof SchoolInputPlan];
 
 
-export const CreateSchoolBodyPlan = {
+export const SchoolInputPlan = {
   basic: 'basic',
   pro: 'pro',
   enterprise: 'enterprise',
 } as const;
 
-export interface CreateSchoolBody {
+export interface SchoolInput {
   name: string;
   contactEmail: string;
   contactPhone?: string;
@@ -120,26 +120,26 @@ export interface CreateSchoolBody {
   adminUsername: string;
   adminPassword: string;
   adminName: string;
-  plan: CreateSchoolBodyPlan;
+  plan: SchoolInputPlan;
 }
 
-export interface UpdateSchoolBody {
+export interface SchoolUpdate {
   name?: string;
   contactEmail?: string;
   contactPhone?: string;
   address?: string;
 }
 
-export type UpdateSchoolStatusBodyStatus = typeof UpdateSchoolStatusBodyStatus[keyof typeof UpdateSchoolStatusBodyStatus];
+export type SchoolStatusUpdateStatus = typeof SchoolStatusUpdateStatus[keyof typeof SchoolStatusUpdateStatus];
 
 
-export const UpdateSchoolStatusBodyStatus = {
+export const SchoolStatusUpdateStatus = {
   active: 'active',
   inactive: 'inactive',
 } as const;
 
-export interface UpdateSchoolStatusBody {
-  status: UpdateSchoolStatusBodyStatus;
+export interface SchoolStatusUpdate {
+  status: SchoolStatusUpdateStatus;
 }
 
 export interface SystemOverview {
@@ -151,26 +151,26 @@ export interface SystemOverview {
   recentSchools: School[];
 }
 
-export type UpdateSubscriptionBodyPlan = typeof UpdateSubscriptionBodyPlan[keyof typeof UpdateSubscriptionBodyPlan];
+export type SubscriptionUpdatePlan = typeof SubscriptionUpdatePlan[keyof typeof SubscriptionUpdatePlan];
 
 
-export const UpdateSubscriptionBodyPlan = {
+export const SubscriptionUpdatePlan = {
   basic: 'basic',
   pro: 'pro',
   enterprise: 'enterprise',
 } as const;
 
-export type UpdateSubscriptionBodyBillingCycle = typeof UpdateSubscriptionBodyBillingCycle[keyof typeof UpdateSubscriptionBodyBillingCycle];
+export type SubscriptionUpdateBillingCycle = typeof SubscriptionUpdateBillingCycle[keyof typeof SubscriptionUpdateBillingCycle];
 
 
-export const UpdateSubscriptionBodyBillingCycle = {
+export const SubscriptionUpdateBillingCycle = {
   monthly: 'monthly',
   annual: 'annual',
 } as const;
 
-export interface UpdateSubscriptionBody {
-  plan: UpdateSubscriptionBodyPlan;
-  billingCycle: UpdateSubscriptionBodyBillingCycle;
+export interface SubscriptionUpdate {
+  plan: SubscriptionUpdatePlan;
+  billingCycle: SubscriptionUpdateBillingCycle;
   expiryDate: string;
   amount: number;
 }
@@ -267,72 +267,72 @@ export interface Student {
   arrears?: number | null;
 }
 
-export type CreateStudentBodyCategory = typeof CreateStudentBodyCategory[keyof typeof CreateStudentBodyCategory];
+export type StudentInputCategory = typeof StudentInputCategory[keyof typeof StudentInputCategory];
 
 
-export const CreateStudentBodyCategory = {
+export const StudentInputCategory = {
   regular: 'regular',
   bus: 'bus',
   scholarship: 'scholarship',
   staff_child: 'staff_child',
 } as const;
 
-export type CreateStudentBodyGender = typeof CreateStudentBodyGender[keyof typeof CreateStudentBodyGender];
+export type StudentInputGender = typeof StudentInputGender[keyof typeof StudentInputGender];
 
 
-export const CreateStudentBodyGender = {
+export const StudentInputGender = {
   male: 'male',
   female: 'female',
   other: 'other',
 } as const;
 
-export interface CreateStudentBody {
+export interface StudentInput {
   name: string;
   studentNumber: string;
   classId?: number;
-  category: CreateStudentBodyCategory;
-  gender?: CreateStudentBodyGender;
+  category: StudentInputCategory;
+  gender?: StudentInputGender;
   dateOfBirth?: string;
   parentName?: string;
   parentPhone?: string;
 }
 
-export type UpdateStudentBodyCategory = typeof UpdateStudentBodyCategory[keyof typeof UpdateStudentBodyCategory];
+export type StudentUpdateCategory = typeof StudentUpdateCategory[keyof typeof StudentUpdateCategory];
 
 
-export const UpdateStudentBodyCategory = {
+export const StudentUpdateCategory = {
   regular: 'regular',
   bus: 'bus',
   scholarship: 'scholarship',
   staff_child: 'staff_child',
 } as const;
 
-export type UpdateStudentBodyGender = typeof UpdateStudentBodyGender[keyof typeof UpdateStudentBodyGender];
+export type StudentUpdateGender = typeof StudentUpdateGender[keyof typeof StudentUpdateGender];
 
 
-export const UpdateStudentBodyGender = {
+export const StudentUpdateGender = {
   male: 'male',
   female: 'female',
   other: 'other',
 } as const;
 
-export type UpdateStudentBodyStatus = typeof UpdateStudentBodyStatus[keyof typeof UpdateStudentBodyStatus];
+export type StudentUpdateStatus = typeof StudentUpdateStatus[keyof typeof StudentUpdateStatus];
 
 
-export const UpdateStudentBodyStatus = {
+export const StudentUpdateStatus = {
   active: 'active',
   inactive: 'inactive',
 } as const;
 
-export interface UpdateStudentBody {
+export interface StudentUpdate {
   name?: string;
   classId?: number;
-  category?: UpdateStudentBodyCategory;
-  gender?: UpdateStudentBodyGender;
+  category?: StudentUpdateCategory;
+  gender?: StudentUpdateGender;
   dateOfBirth?: string;
   parentName?: string;
   parentPhone?: string;
-  status?: UpdateStudentBodyStatus;
+  status?: StudentUpdateStatus;
 }
 
 export interface Class {
@@ -346,7 +346,7 @@ export interface Class {
   createdAt: string;
 }
 
-export interface CreateClassBody {
+export interface ClassInput {
   name: string;
   grade?: string;
   teacherId?: number;
@@ -374,41 +374,41 @@ export interface AttendanceRecord {
   notes?: string | null;
 }
 
-export type MarkAttendanceBodyRecordsItemStatus = typeof MarkAttendanceBodyRecordsItemStatus[keyof typeof MarkAttendanceBodyRecordsItemStatus];
+export type AttendanceInputRecordsItemStatus = typeof AttendanceInputRecordsItemStatus[keyof typeof AttendanceInputRecordsItemStatus];
 
 
-export const MarkAttendanceBodyRecordsItemStatus = {
+export const AttendanceInputRecordsItemStatus = {
   present: 'present',
   absent: 'absent',
   late: 'late',
   excused: 'excused',
 } as const;
 
-export type MarkAttendanceBodyRecordsItem = {
+export type AttendanceInputRecordsItem = {
   studentId: number;
-  status: MarkAttendanceBodyRecordsItemStatus;
+  status: AttendanceInputRecordsItemStatus;
   notes?: string;
 };
 
-export interface MarkAttendanceBody {
+export interface AttendanceInput {
   date: string;
-  records: MarkAttendanceBodyRecordsItem[];
+  records: AttendanceInputRecordsItem[];
 }
 
-export type OverrideAttendanceBodyStatus = typeof OverrideAttendanceBodyStatus[keyof typeof OverrideAttendanceBodyStatus];
+export type AttendanceOverrideStatus = typeof AttendanceOverrideStatus[keyof typeof AttendanceOverrideStatus];
 
 
-export const OverrideAttendanceBodyStatus = {
+export const AttendanceOverrideStatus = {
   present: 'present',
   absent: 'absent',
   late: 'late',
   excused: 'excused',
 } as const;
 
-export interface OverrideAttendanceBody {
+export interface AttendanceOverride {
   studentId: number;
   date: string;
-  status: OverrideAttendanceBodyStatus;
+  status: AttendanceOverrideStatus;
   notes?: string;
 }
 
@@ -423,7 +423,7 @@ export interface FeeSettings {
   updatedAt?: string;
 }
 
-export interface UpdateFeeSettingsBody {
+export interface FeeSettingsUpdate {
   schoolFee?: number;
   busFee?: number;
   scholarshipDiscount?: number;
@@ -431,20 +431,20 @@ export interface UpdateFeeSettingsBody {
   termBillingEnabled?: boolean;
 }
 
-export type RecordPaymentBodyPaymentType = typeof RecordPaymentBodyPaymentType[keyof typeof RecordPaymentBodyPaymentType];
+export type PaymentInputPaymentType = typeof PaymentInputPaymentType[keyof typeof PaymentInputPaymentType];
 
 
-export const RecordPaymentBodyPaymentType = {
+export const PaymentInputPaymentType = {
   school_fee: 'school_fee',
   bus_fee: 'bus_fee',
   other: 'other',
 } as const;
 
-export interface RecordPaymentBody {
+export interface PaymentInput {
   studentId: number;
   amount: number;
   paymentDate: string;
-  paymentType: RecordPaymentBodyPaymentType;
+  paymentType: PaymentInputPaymentType;
   markAttendance?: boolean;
   notes?: string;
 }
@@ -471,7 +471,7 @@ export interface Sale {
   createdAt: string;
 }
 
-export interface CreateSaleBody {
+export interface SaleInput {
   description: string;
   amount: number;
   saleDate: string;
@@ -488,7 +488,7 @@ export interface Expenditure {
   createdAt: string;
 }
 
-export interface CreateExpenditureBody {
+export interface ExpenditureInput {
   description: string;
   amount: number;
   expenditureDate: string;
@@ -514,23 +514,23 @@ export interface Teacher {
   createdAt: string;
 }
 
-export interface CreateTeacherBody {
+export interface TeacherInput {
   name: string;
   subject?: string;
   phone?: string;
   email?: string;
 }
 
-export type UpdateStatusBodyStatus = typeof UpdateStatusBodyStatus[keyof typeof UpdateStatusBodyStatus];
+export type TeacherStatusUpdateStatus = typeof TeacherStatusUpdateStatus[keyof typeof TeacherStatusUpdateStatus];
 
 
-export const UpdateStatusBodyStatus = {
+export const TeacherStatusUpdateStatus = {
   active: 'active',
   inactive: 'inactive',
 } as const;
 
-export interface UpdateStatusBody {
-  status: UpdateStatusBodyStatus;
+export interface TeacherStatusUpdate {
+  status: TeacherStatusUpdateStatus;
 }
 
 export interface SchoolSettings {
@@ -544,7 +544,7 @@ export interface SchoolSettings {
   themeColor?: string | null;
 }
 
-export interface UpdateSchoolSettingsBody {
+export interface SchoolSettingsUpdate {
   schoolName?: string;
   contactEmail?: string;
   contactPhone?: string;

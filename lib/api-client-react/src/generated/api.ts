@@ -21,18 +21,17 @@ import type {
 
 import type {
   ArrearsEntry,
+  AttendanceInput,
+  AttendanceOverride,
   AttendanceRecord,
   Class,
-  CreateClassBody,
-  CreateExpenditureBody,
-  CreateSaleBody,
-  CreateSchoolBody,
-  CreateStudentBody,
-  CreateTeacherBody,
+  ClassInput,
   DailyReport,
   Expenditure,
+  ExpenditureInput,
   FeatureToggles,
   FeeSettings,
+  FeeSettingsUpdate,
   FinanceSummary,
   GetDailyReportParams,
   GetFinanceSummaryParams,
@@ -46,26 +45,27 @@ import type {
   ListStudentsParams,
   LoginRequest,
   LoginResponse,
-  MarkAttendanceBody,
-  OverrideAttendanceBody,
   Payment,
-  RecordPaymentBody,
+  PaymentInput,
   Sale,
+  SaleInput,
   School,
   SchoolDashboard,
+  SchoolInput,
   SchoolSettings,
+  SchoolSettingsUpdate,
+  SchoolStatusUpdate,
+  SchoolUpdate,
   Session,
   Student,
+  StudentInput,
+  StudentUpdate,
   Subscription,
+  SubscriptionUpdate,
   SystemOverview,
   Teacher,
-  UpdateFeeSettingsBody,
-  UpdateSchoolBody,
-  UpdateSchoolSettingsBody,
-  UpdateSchoolStatusBody,
-  UpdateStatusBody,
-  UpdateStudentBody,
-  UpdateSubscriptionBody
+  TeacherInput,
+  TeacherStatusUpdate
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -486,14 +486,14 @@ export const getCreateSchoolUrl = () => {
 /**
  * @summary Create a school
  */
-export const createSchool = async (createSchoolBody: CreateSchoolBody, options?: RequestInit): Promise<School> => {
+export const createSchool = async (schoolInput: SchoolInput, options?: RequestInit): Promise<School> => {
 
   return customFetch<School>(getCreateSchoolUrl(),
   {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(createSchoolBody)
+    body: JSON.stringify(schoolInput)
   }
 );}
 
@@ -502,8 +502,8 @@ export const createSchool = async (createSchoolBody: CreateSchoolBody, options?:
 
 
 export const getCreateSchoolMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSchool>>, TError,{data: BodyType<CreateSchoolBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof createSchool>>, TError,{data: BodyType<CreateSchoolBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSchool>>, TError,{data: BodyType<SchoolInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createSchool>>, TError,{data: BodyType<SchoolInput>}, TContext> => {
 
 const mutationKey = ['createSchool'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -515,7 +515,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSchool>>, {data: BodyType<CreateSchoolBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSchool>>, {data: BodyType<SchoolInput>}> = (props) => {
           const {data} = props ?? {};
 
           return  createSchool(data,requestOptions)
@@ -529,18 +529,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type CreateSchoolMutationResult = NonNullable<Awaited<ReturnType<typeof createSchool>>>
-    export type CreateSchoolMutationBody = BodyType<CreateSchoolBody>
+    export type CreateSchoolMutationBody = BodyType<SchoolInput>
     export type CreateSchoolMutationError = ErrorType<unknown>
 
     /**
  * @summary Create a school
  */
 export const useCreateSchool = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSchool>>, TError,{data: BodyType<CreateSchoolBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSchool>>, TError,{data: BodyType<SchoolInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof createSchool>>,
         TError,
-        {data: BodyType<CreateSchoolBody>},
+        {data: BodyType<SchoolInput>},
         TContext
       > => {
       return useMutation(getCreateSchoolMutationOptions(options));
@@ -635,14 +635,14 @@ export const getUpdateSchoolUrl = (schoolId: number,) => {
  * @summary Update school
  */
 export const updateSchool = async (schoolId: number,
-    updateSchoolBody: UpdateSchoolBody, options?: RequestInit): Promise<School> => {
+    schoolUpdate: SchoolUpdate, options?: RequestInit): Promise<School> => {
 
   return customFetch<School>(getUpdateSchoolUrl(schoolId),
   {
     ...options,
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(updateSchoolBody)
+    body: JSON.stringify(schoolUpdate)
   }
 );}
 
@@ -651,8 +651,8 @@ export const updateSchool = async (schoolId: number,
 
 
 export const getUpdateSchoolMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSchool>>, TError,{schoolId: number;data: BodyType<UpdateSchoolBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof updateSchool>>, TError,{schoolId: number;data: BodyType<UpdateSchoolBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSchool>>, TError,{schoolId: number;data: BodyType<SchoolUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateSchool>>, TError,{schoolId: number;data: BodyType<SchoolUpdate>}, TContext> => {
 
 const mutationKey = ['updateSchool'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -664,7 +664,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateSchool>>, {schoolId: number;data: BodyType<UpdateSchoolBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateSchool>>, {schoolId: number;data: BodyType<SchoolUpdate>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  updateSchool(schoolId,data,requestOptions)
@@ -678,18 +678,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type UpdateSchoolMutationResult = NonNullable<Awaited<ReturnType<typeof updateSchool>>>
-    export type UpdateSchoolMutationBody = BodyType<UpdateSchoolBody>
+    export type UpdateSchoolMutationBody = BodyType<SchoolUpdate>
     export type UpdateSchoolMutationError = ErrorType<unknown>
 
     /**
  * @summary Update school
  */
 export const useUpdateSchool = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSchool>>, TError,{schoolId: number;data: BodyType<UpdateSchoolBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSchool>>, TError,{schoolId: number;data: BodyType<SchoolUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof updateSchool>>,
         TError,
-        {schoolId: number;data: BodyType<UpdateSchoolBody>},
+        {schoolId: number;data: BodyType<SchoolUpdate>},
         TContext
       > => {
       return useMutation(getUpdateSchoolMutationOptions(options));
@@ -707,14 +707,14 @@ export const getUpdateSchoolStatusUrl = (schoolId: number,) => {
  * @summary Activate or deactivate a school
  */
 export const updateSchoolStatus = async (schoolId: number,
-    updateSchoolStatusBody: UpdateSchoolStatusBody, options?: RequestInit): Promise<School> => {
+    schoolStatusUpdate: SchoolStatusUpdate, options?: RequestInit): Promise<School> => {
 
   return customFetch<School>(getUpdateSchoolStatusUrl(schoolId),
   {
     ...options,
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(updateSchoolStatusBody)
+    body: JSON.stringify(schoolStatusUpdate)
   }
 );}
 
@@ -723,8 +723,8 @@ export const updateSchoolStatus = async (schoolId: number,
 
 
 export const getUpdateSchoolStatusMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSchoolStatus>>, TError,{schoolId: number;data: BodyType<UpdateSchoolStatusBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof updateSchoolStatus>>, TError,{schoolId: number;data: BodyType<UpdateSchoolStatusBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSchoolStatus>>, TError,{schoolId: number;data: BodyType<SchoolStatusUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateSchoolStatus>>, TError,{schoolId: number;data: BodyType<SchoolStatusUpdate>}, TContext> => {
 
 const mutationKey = ['updateSchoolStatus'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -736,7 +736,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateSchoolStatus>>, {schoolId: number;data: BodyType<UpdateSchoolStatusBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateSchoolStatus>>, {schoolId: number;data: BodyType<SchoolStatusUpdate>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  updateSchoolStatus(schoolId,data,requestOptions)
@@ -750,18 +750,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type UpdateSchoolStatusMutationResult = NonNullable<Awaited<ReturnType<typeof updateSchoolStatus>>>
-    export type UpdateSchoolStatusMutationBody = BodyType<UpdateSchoolStatusBody>
+    export type UpdateSchoolStatusMutationBody = BodyType<SchoolStatusUpdate>
     export type UpdateSchoolStatusMutationError = ErrorType<unknown>
 
     /**
  * @summary Activate or deactivate a school
  */
 export const useUpdateSchoolStatus = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSchoolStatus>>, TError,{schoolId: number;data: BodyType<UpdateSchoolStatusBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSchoolStatus>>, TError,{schoolId: number;data: BodyType<SchoolStatusUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof updateSchoolStatus>>,
         TError,
-        {schoolId: number;data: BodyType<UpdateSchoolStatusBody>},
+        {schoolId: number;data: BodyType<SchoolStatusUpdate>},
         TContext
       > => {
       return useMutation(getUpdateSchoolStatusMutationOptions(options));
@@ -933,14 +933,14 @@ export const getUpdateSubscriptionUrl = (schoolId: number,) => {
  * @summary Update or assign subscription plan
  */
 export const updateSubscription = async (schoolId: number,
-    updateSubscriptionBody: UpdateSubscriptionBody, options?: RequestInit): Promise<Subscription> => {
+    subscriptionUpdate: SubscriptionUpdate, options?: RequestInit): Promise<Subscription> => {
 
   return customFetch<Subscription>(getUpdateSubscriptionUrl(schoolId),
   {
     ...options,
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(updateSubscriptionBody)
+    body: JSON.stringify(subscriptionUpdate)
   }
 );}
 
@@ -949,8 +949,8 @@ export const updateSubscription = async (schoolId: number,
 
 
 export const getUpdateSubscriptionMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSubscription>>, TError,{schoolId: number;data: BodyType<UpdateSubscriptionBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof updateSubscription>>, TError,{schoolId: number;data: BodyType<UpdateSubscriptionBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSubscription>>, TError,{schoolId: number;data: BodyType<SubscriptionUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateSubscription>>, TError,{schoolId: number;data: BodyType<SubscriptionUpdate>}, TContext> => {
 
 const mutationKey = ['updateSubscription'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -962,7 +962,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateSubscription>>, {schoolId: number;data: BodyType<UpdateSubscriptionBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateSubscription>>, {schoolId: number;data: BodyType<SubscriptionUpdate>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  updateSubscription(schoolId,data,requestOptions)
@@ -976,18 +976,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type UpdateSubscriptionMutationResult = NonNullable<Awaited<ReturnType<typeof updateSubscription>>>
-    export type UpdateSubscriptionMutationBody = BodyType<UpdateSubscriptionBody>
+    export type UpdateSubscriptionMutationBody = BodyType<SubscriptionUpdate>
     export type UpdateSubscriptionMutationError = ErrorType<unknown>
 
     /**
  * @summary Update or assign subscription plan
  */
 export const useUpdateSubscription = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSubscription>>, TError,{schoolId: number;data: BodyType<UpdateSubscriptionBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSubscription>>, TError,{schoolId: number;data: BodyType<SubscriptionUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof updateSubscription>>,
         TError,
-        {schoolId: number;data: BodyType<UpdateSubscriptionBody>},
+        {schoolId: number;data: BodyType<SubscriptionUpdate>},
         TContext
       > => {
       return useMutation(getUpdateSubscriptionMutationOptions(options));
@@ -1183,14 +1183,14 @@ export const getCreateStudentUrl = (schoolId: number,) => {
  * @summary Add a student
  */
 export const createStudent = async (schoolId: number,
-    createStudentBody: CreateStudentBody, options?: RequestInit): Promise<Student> => {
+    studentInput: StudentInput, options?: RequestInit): Promise<Student> => {
 
   return customFetch<Student>(getCreateStudentUrl(schoolId),
   {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(createStudentBody)
+    body: JSON.stringify(studentInput)
   }
 );}
 
@@ -1199,8 +1199,8 @@ export const createStudent = async (schoolId: number,
 
 
 export const getCreateStudentMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createStudent>>, TError,{schoolId: number;data: BodyType<CreateStudentBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof createStudent>>, TError,{schoolId: number;data: BodyType<CreateStudentBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createStudent>>, TError,{schoolId: number;data: BodyType<StudentInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createStudent>>, TError,{schoolId: number;data: BodyType<StudentInput>}, TContext> => {
 
 const mutationKey = ['createStudent'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -1212,7 +1212,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createStudent>>, {schoolId: number;data: BodyType<CreateStudentBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createStudent>>, {schoolId: number;data: BodyType<StudentInput>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  createStudent(schoolId,data,requestOptions)
@@ -1226,18 +1226,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type CreateStudentMutationResult = NonNullable<Awaited<ReturnType<typeof createStudent>>>
-    export type CreateStudentMutationBody = BodyType<CreateStudentBody>
+    export type CreateStudentMutationBody = BodyType<StudentInput>
     export type CreateStudentMutationError = ErrorType<unknown>
 
     /**
  * @summary Add a student
  */
 export const useCreateStudent = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createStudent>>, TError,{schoolId: number;data: BodyType<CreateStudentBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createStudent>>, TError,{schoolId: number;data: BodyType<StudentInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof createStudent>>,
         TError,
-        {schoolId: number;data: BodyType<CreateStudentBody>},
+        {schoolId: number;data: BodyType<StudentInput>},
         TContext
       > => {
       return useMutation(getCreateStudentMutationOptions(options));
@@ -1339,14 +1339,14 @@ export const getUpdateStudentUrl = (schoolId: number,
  */
 export const updateStudent = async (schoolId: number,
     studentId: number,
-    updateStudentBody: UpdateStudentBody, options?: RequestInit): Promise<Student> => {
+    studentUpdate: StudentUpdate, options?: RequestInit): Promise<Student> => {
 
   return customFetch<Student>(getUpdateStudentUrl(schoolId,studentId),
   {
     ...options,
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(updateStudentBody)
+    body: JSON.stringify(studentUpdate)
   }
 );}
 
@@ -1355,8 +1355,8 @@ export const updateStudent = async (schoolId: number,
 
 
 export const getUpdateStudentMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateStudent>>, TError,{schoolId: number;studentId: number;data: BodyType<UpdateStudentBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof updateStudent>>, TError,{schoolId: number;studentId: number;data: BodyType<UpdateStudentBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateStudent>>, TError,{schoolId: number;studentId: number;data: BodyType<StudentUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateStudent>>, TError,{schoolId: number;studentId: number;data: BodyType<StudentUpdate>}, TContext> => {
 
 const mutationKey = ['updateStudent'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -1368,7 +1368,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateStudent>>, {schoolId: number;studentId: number;data: BodyType<UpdateStudentBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateStudent>>, {schoolId: number;studentId: number;data: BodyType<StudentUpdate>}> = (props) => {
           const {schoolId,studentId,data} = props ?? {};
 
           return  updateStudent(schoolId,studentId,data,requestOptions)
@@ -1382,18 +1382,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type UpdateStudentMutationResult = NonNullable<Awaited<ReturnType<typeof updateStudent>>>
-    export type UpdateStudentMutationBody = BodyType<UpdateStudentBody>
+    export type UpdateStudentMutationBody = BodyType<StudentUpdate>
     export type UpdateStudentMutationError = ErrorType<unknown>
 
     /**
  * @summary Update a student
  */
 export const useUpdateStudent = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateStudent>>, TError,{schoolId: number;studentId: number;data: BodyType<UpdateStudentBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateStudent>>, TError,{schoolId: number;studentId: number;data: BodyType<StudentUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof updateStudent>>,
         TError,
-        {schoolId: number;studentId: number;data: BodyType<UpdateStudentBody>},
+        {schoolId: number;studentId: number;data: BodyType<StudentUpdate>},
         TContext
       > => {
       return useMutation(getUpdateStudentMutationOptions(options));
@@ -1561,14 +1561,14 @@ export const getCreateClassUrl = (schoolId: number,) => {
  * @summary Create a class
  */
 export const createClass = async (schoolId: number,
-    createClassBody: CreateClassBody, options?: RequestInit): Promise<Class> => {
+    classInput: ClassInput, options?: RequestInit): Promise<Class> => {
 
   return customFetch<Class>(getCreateClassUrl(schoolId),
   {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(createClassBody)
+    body: JSON.stringify(classInput)
   }
 );}
 
@@ -1577,8 +1577,8 @@ export const createClass = async (schoolId: number,
 
 
 export const getCreateClassMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createClass>>, TError,{schoolId: number;data: BodyType<CreateClassBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof createClass>>, TError,{schoolId: number;data: BodyType<CreateClassBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createClass>>, TError,{schoolId: number;data: BodyType<ClassInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createClass>>, TError,{schoolId: number;data: BodyType<ClassInput>}, TContext> => {
 
 const mutationKey = ['createClass'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -1590,7 +1590,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createClass>>, {schoolId: number;data: BodyType<CreateClassBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createClass>>, {schoolId: number;data: BodyType<ClassInput>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  createClass(schoolId,data,requestOptions)
@@ -1604,18 +1604,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type CreateClassMutationResult = NonNullable<Awaited<ReturnType<typeof createClass>>>
-    export type CreateClassMutationBody = BodyType<CreateClassBody>
+    export type CreateClassMutationBody = BodyType<ClassInput>
     export type CreateClassMutationError = ErrorType<unknown>
 
     /**
  * @summary Create a class
  */
 export const useCreateClass = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createClass>>, TError,{schoolId: number;data: BodyType<CreateClassBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createClass>>, TError,{schoolId: number;data: BodyType<ClassInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof createClass>>,
         TError,
-        {schoolId: number;data: BodyType<CreateClassBody>},
+        {schoolId: number;data: BodyType<ClassInput>},
         TContext
       > => {
       return useMutation(getCreateClassMutationOptions(options));
@@ -1795,14 +1795,14 @@ export const getMarkAttendanceUrl = (schoolId: number,) => {
  * @summary Mark attendance for students
  */
 export const markAttendance = async (schoolId: number,
-    markAttendanceBody: MarkAttendanceBody, options?: RequestInit): Promise<AttendanceRecord[]> => {
+    attendanceInput: AttendanceInput, options?: RequestInit): Promise<AttendanceRecord[]> => {
 
   return customFetch<AttendanceRecord[]>(getMarkAttendanceUrl(schoolId),
   {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(markAttendanceBody)
+    body: JSON.stringify(attendanceInput)
   }
 );}
 
@@ -1811,8 +1811,8 @@ export const markAttendance = async (schoolId: number,
 
 
 export const getMarkAttendanceMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markAttendance>>, TError,{schoolId: number;data: BodyType<MarkAttendanceBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof markAttendance>>, TError,{schoolId: number;data: BodyType<MarkAttendanceBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markAttendance>>, TError,{schoolId: number;data: BodyType<AttendanceInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof markAttendance>>, TError,{schoolId: number;data: BodyType<AttendanceInput>}, TContext> => {
 
 const mutationKey = ['markAttendance'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -1824,7 +1824,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof markAttendance>>, {schoolId: number;data: BodyType<MarkAttendanceBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof markAttendance>>, {schoolId: number;data: BodyType<AttendanceInput>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  markAttendance(schoolId,data,requestOptions)
@@ -1838,18 +1838,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type MarkAttendanceMutationResult = NonNullable<Awaited<ReturnType<typeof markAttendance>>>
-    export type MarkAttendanceMutationBody = BodyType<MarkAttendanceBody>
+    export type MarkAttendanceMutationBody = BodyType<AttendanceInput>
     export type MarkAttendanceMutationError = ErrorType<unknown>
 
     /**
  * @summary Mark attendance for students
  */
 export const useMarkAttendance = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markAttendance>>, TError,{schoolId: number;data: BodyType<MarkAttendanceBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markAttendance>>, TError,{schoolId: number;data: BodyType<AttendanceInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof markAttendance>>,
         TError,
-        {schoolId: number;data: BodyType<MarkAttendanceBody>},
+        {schoolId: number;data: BodyType<AttendanceInput>},
         TContext
       > => {
       return useMutation(getMarkAttendanceMutationOptions(options));
@@ -1867,14 +1867,14 @@ export const getOverrideAttendanceUrl = (schoolId: number,) => {
  * @summary Override attendance record (Admin only)
  */
 export const overrideAttendance = async (schoolId: number,
-    overrideAttendanceBody: OverrideAttendanceBody, options?: RequestInit): Promise<AttendanceRecord> => {
+    attendanceOverride: AttendanceOverride, options?: RequestInit): Promise<AttendanceRecord> => {
 
   return customFetch<AttendanceRecord>(getOverrideAttendanceUrl(schoolId),
   {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(overrideAttendanceBody)
+    body: JSON.stringify(attendanceOverride)
   }
 );}
 
@@ -1883,8 +1883,8 @@ export const overrideAttendance = async (schoolId: number,
 
 
 export const getOverrideAttendanceMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof overrideAttendance>>, TError,{schoolId: number;data: BodyType<OverrideAttendanceBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof overrideAttendance>>, TError,{schoolId: number;data: BodyType<OverrideAttendanceBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof overrideAttendance>>, TError,{schoolId: number;data: BodyType<AttendanceOverride>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof overrideAttendance>>, TError,{schoolId: number;data: BodyType<AttendanceOverride>}, TContext> => {
 
 const mutationKey = ['overrideAttendance'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -1896,7 +1896,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof overrideAttendance>>, {schoolId: number;data: BodyType<OverrideAttendanceBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof overrideAttendance>>, {schoolId: number;data: BodyType<AttendanceOverride>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  overrideAttendance(schoolId,data,requestOptions)
@@ -1910,18 +1910,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type OverrideAttendanceMutationResult = NonNullable<Awaited<ReturnType<typeof overrideAttendance>>>
-    export type OverrideAttendanceMutationBody = BodyType<OverrideAttendanceBody>
+    export type OverrideAttendanceMutationBody = BodyType<AttendanceOverride>
     export type OverrideAttendanceMutationError = ErrorType<unknown>
 
     /**
  * @summary Override attendance record (Admin only)
  */
 export const useOverrideAttendance = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof overrideAttendance>>, TError,{schoolId: number;data: BodyType<OverrideAttendanceBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof overrideAttendance>>, TError,{schoolId: number;data: BodyType<AttendanceOverride>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof overrideAttendance>>,
         TError,
-        {schoolId: number;data: BodyType<OverrideAttendanceBody>},
+        {schoolId: number;data: BodyType<AttendanceOverride>},
         TContext
       > => {
       return useMutation(getOverrideAttendanceMutationOptions(options));
@@ -2016,14 +2016,14 @@ export const getUpdateFeeSettingsUrl = (schoolId: number,) => {
  * @summary Update fee settings
  */
 export const updateFeeSettings = async (schoolId: number,
-    updateFeeSettingsBody: UpdateFeeSettingsBody, options?: RequestInit): Promise<FeeSettings> => {
+    feeSettingsUpdate: FeeSettingsUpdate, options?: RequestInit): Promise<FeeSettings> => {
 
   return customFetch<FeeSettings>(getUpdateFeeSettingsUrl(schoolId),
   {
     ...options,
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(updateFeeSettingsBody)
+    body: JSON.stringify(feeSettingsUpdate)
   }
 );}
 
@@ -2032,8 +2032,8 @@ export const updateFeeSettings = async (schoolId: number,
 
 
 export const getUpdateFeeSettingsMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateFeeSettings>>, TError,{schoolId: number;data: BodyType<UpdateFeeSettingsBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof updateFeeSettings>>, TError,{schoolId: number;data: BodyType<UpdateFeeSettingsBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateFeeSettings>>, TError,{schoolId: number;data: BodyType<FeeSettingsUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateFeeSettings>>, TError,{schoolId: number;data: BodyType<FeeSettingsUpdate>}, TContext> => {
 
 const mutationKey = ['updateFeeSettings'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -2045,7 +2045,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateFeeSettings>>, {schoolId: number;data: BodyType<UpdateFeeSettingsBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateFeeSettings>>, {schoolId: number;data: BodyType<FeeSettingsUpdate>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  updateFeeSettings(schoolId,data,requestOptions)
@@ -2059,18 +2059,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type UpdateFeeSettingsMutationResult = NonNullable<Awaited<ReturnType<typeof updateFeeSettings>>>
-    export type UpdateFeeSettingsMutationBody = BodyType<UpdateFeeSettingsBody>
+    export type UpdateFeeSettingsMutationBody = BodyType<FeeSettingsUpdate>
     export type UpdateFeeSettingsMutationError = ErrorType<unknown>
 
     /**
  * @summary Update fee settings
  */
 export const useUpdateFeeSettings = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateFeeSettings>>, TError,{schoolId: number;data: BodyType<UpdateFeeSettingsBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateFeeSettings>>, TError,{schoolId: number;data: BodyType<FeeSettingsUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof updateFeeSettings>>,
         TError,
-        {schoolId: number;data: BodyType<UpdateFeeSettingsBody>},
+        {schoolId: number;data: BodyType<FeeSettingsUpdate>},
         TContext
       > => {
       return useMutation(getUpdateFeeSettingsMutationOptions(options));
@@ -2177,14 +2177,14 @@ export const getRecordPaymentUrl = (schoolId: number,) => {
  * @summary Record a payment
  */
 export const recordPayment = async (schoolId: number,
-    recordPaymentBody: RecordPaymentBody, options?: RequestInit): Promise<Payment> => {
+    paymentInput: PaymentInput, options?: RequestInit): Promise<Payment> => {
 
   return customFetch<Payment>(getRecordPaymentUrl(schoolId),
   {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(recordPaymentBody)
+    body: JSON.stringify(paymentInput)
   }
 );}
 
@@ -2193,8 +2193,8 @@ export const recordPayment = async (schoolId: number,
 
 
 export const getRecordPaymentMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordPayment>>, TError,{schoolId: number;data: BodyType<RecordPaymentBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof recordPayment>>, TError,{schoolId: number;data: BodyType<RecordPaymentBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordPayment>>, TError,{schoolId: number;data: BodyType<PaymentInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof recordPayment>>, TError,{schoolId: number;data: BodyType<PaymentInput>}, TContext> => {
 
 const mutationKey = ['recordPayment'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -2206,7 +2206,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recordPayment>>, {schoolId: number;data: BodyType<RecordPaymentBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recordPayment>>, {schoolId: number;data: BodyType<PaymentInput>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  recordPayment(schoolId,data,requestOptions)
@@ -2220,18 +2220,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type RecordPaymentMutationResult = NonNullable<Awaited<ReturnType<typeof recordPayment>>>
-    export type RecordPaymentMutationBody = BodyType<RecordPaymentBody>
+    export type RecordPaymentMutationBody = BodyType<PaymentInput>
     export type RecordPaymentMutationError = ErrorType<unknown>
 
     /**
  * @summary Record a payment
  */
 export const useRecordPayment = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordPayment>>, TError,{schoolId: number;data: BodyType<RecordPaymentBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordPayment>>, TError,{schoolId: number;data: BodyType<PaymentInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof recordPayment>>,
         TError,
-        {schoolId: number;data: BodyType<RecordPaymentBody>},
+        {schoolId: number;data: BodyType<PaymentInput>},
         TContext
       > => {
       return useMutation(getRecordPaymentMutationOptions(options));
@@ -2338,14 +2338,14 @@ export const getCreateSaleUrl = (schoolId: number,) => {
  * @summary Add a sale
  */
 export const createSale = async (schoolId: number,
-    createSaleBody: CreateSaleBody, options?: RequestInit): Promise<Sale> => {
+    saleInput: SaleInput, options?: RequestInit): Promise<Sale> => {
 
   return customFetch<Sale>(getCreateSaleUrl(schoolId),
   {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(createSaleBody)
+    body: JSON.stringify(saleInput)
   }
 );}
 
@@ -2354,8 +2354,8 @@ export const createSale = async (schoolId: number,
 
 
 export const getCreateSaleMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSale>>, TError,{schoolId: number;data: BodyType<CreateSaleBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof createSale>>, TError,{schoolId: number;data: BodyType<CreateSaleBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSale>>, TError,{schoolId: number;data: BodyType<SaleInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createSale>>, TError,{schoolId: number;data: BodyType<SaleInput>}, TContext> => {
 
 const mutationKey = ['createSale'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -2367,7 +2367,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSale>>, {schoolId: number;data: BodyType<CreateSaleBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSale>>, {schoolId: number;data: BodyType<SaleInput>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  createSale(schoolId,data,requestOptions)
@@ -2381,18 +2381,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type CreateSaleMutationResult = NonNullable<Awaited<ReturnType<typeof createSale>>>
-    export type CreateSaleMutationBody = BodyType<CreateSaleBody>
+    export type CreateSaleMutationBody = BodyType<SaleInput>
     export type CreateSaleMutationError = ErrorType<unknown>
 
     /**
  * @summary Add a sale
  */
 export const useCreateSale = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSale>>, TError,{schoolId: number;data: BodyType<CreateSaleBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSale>>, TError,{schoolId: number;data: BodyType<SaleInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof createSale>>,
         TError,
-        {schoolId: number;data: BodyType<CreateSaleBody>},
+        {schoolId: number;data: BodyType<SaleInput>},
         TContext
       > => {
       return useMutation(getCreateSaleMutationOptions(options));
@@ -2499,14 +2499,14 @@ export const getCreateExpenditureUrl = (schoolId: number,) => {
  * @summary Add an expenditure
  */
 export const createExpenditure = async (schoolId: number,
-    createExpenditureBody: CreateExpenditureBody, options?: RequestInit): Promise<Expenditure> => {
+    expenditureInput: ExpenditureInput, options?: RequestInit): Promise<Expenditure> => {
 
   return customFetch<Expenditure>(getCreateExpenditureUrl(schoolId),
   {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(createExpenditureBody)
+    body: JSON.stringify(expenditureInput)
   }
 );}
 
@@ -2515,8 +2515,8 @@ export const createExpenditure = async (schoolId: number,
 
 
 export const getCreateExpenditureMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createExpenditure>>, TError,{schoolId: number;data: BodyType<CreateExpenditureBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof createExpenditure>>, TError,{schoolId: number;data: BodyType<CreateExpenditureBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createExpenditure>>, TError,{schoolId: number;data: BodyType<ExpenditureInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createExpenditure>>, TError,{schoolId: number;data: BodyType<ExpenditureInput>}, TContext> => {
 
 const mutationKey = ['createExpenditure'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -2528,7 +2528,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createExpenditure>>, {schoolId: number;data: BodyType<CreateExpenditureBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createExpenditure>>, {schoolId: number;data: BodyType<ExpenditureInput>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  createExpenditure(schoolId,data,requestOptions)
@@ -2542,18 +2542,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type CreateExpenditureMutationResult = NonNullable<Awaited<ReturnType<typeof createExpenditure>>>
-    export type CreateExpenditureMutationBody = BodyType<CreateExpenditureBody>
+    export type CreateExpenditureMutationBody = BodyType<ExpenditureInput>
     export type CreateExpenditureMutationError = ErrorType<unknown>
 
     /**
  * @summary Add an expenditure
  */
 export const useCreateExpenditure = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createExpenditure>>, TError,{schoolId: number;data: BodyType<CreateExpenditureBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createExpenditure>>, TError,{schoolId: number;data: BodyType<ExpenditureInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof createExpenditure>>,
         TError,
-        {schoolId: number;data: BodyType<CreateExpenditureBody>},
+        {schoolId: number;data: BodyType<ExpenditureInput>},
         TContext
       > => {
       return useMutation(getCreateExpenditureMutationOptions(options));
@@ -2814,14 +2814,14 @@ export const getCreateTeacherUrl = (schoolId: number,) => {
  * @summary Add a teacher
  */
 export const createTeacher = async (schoolId: number,
-    createTeacherBody: CreateTeacherBody, options?: RequestInit): Promise<Teacher> => {
+    teacherInput: TeacherInput, options?: RequestInit): Promise<Teacher> => {
 
   return customFetch<Teacher>(getCreateTeacherUrl(schoolId),
   {
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(createTeacherBody)
+    body: JSON.stringify(teacherInput)
   }
 );}
 
@@ -2830,8 +2830,8 @@ export const createTeacher = async (schoolId: number,
 
 
 export const getCreateTeacherMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTeacher>>, TError,{schoolId: number;data: BodyType<CreateTeacherBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof createTeacher>>, TError,{schoolId: number;data: BodyType<CreateTeacherBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTeacher>>, TError,{schoolId: number;data: BodyType<TeacherInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createTeacher>>, TError,{schoolId: number;data: BodyType<TeacherInput>}, TContext> => {
 
 const mutationKey = ['createTeacher'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -2843,7 +2843,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createTeacher>>, {schoolId: number;data: BodyType<CreateTeacherBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createTeacher>>, {schoolId: number;data: BodyType<TeacherInput>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  createTeacher(schoolId,data,requestOptions)
@@ -2857,18 +2857,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type CreateTeacherMutationResult = NonNullable<Awaited<ReturnType<typeof createTeacher>>>
-    export type CreateTeacherMutationBody = BodyType<CreateTeacherBody>
+    export type CreateTeacherMutationBody = BodyType<TeacherInput>
     export type CreateTeacherMutationError = ErrorType<unknown>
 
     /**
  * @summary Add a teacher
  */
 export const useCreateTeacher = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTeacher>>, TError,{schoolId: number;data: BodyType<CreateTeacherBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createTeacher>>, TError,{schoolId: number;data: BodyType<TeacherInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof createTeacher>>,
         TError,
-        {schoolId: number;data: BodyType<CreateTeacherBody>},
+        {schoolId: number;data: BodyType<TeacherInput>},
         TContext
       > => {
       return useMutation(getCreateTeacherMutationOptions(options));
@@ -2888,14 +2888,14 @@ export const getUpdateTeacherStatusUrl = (schoolId: number,
  */
 export const updateTeacherStatus = async (schoolId: number,
     teacherId: number,
-    updateStatusBody: UpdateStatusBody, options?: RequestInit): Promise<Teacher> => {
+    teacherStatusUpdate: TeacherStatusUpdate, options?: RequestInit): Promise<Teacher> => {
 
   return customFetch<Teacher>(getUpdateTeacherStatusUrl(schoolId,teacherId),
   {
     ...options,
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(updateStatusBody)
+    body: JSON.stringify(teacherStatusUpdate)
   }
 );}
 
@@ -2904,8 +2904,8 @@ export const updateTeacherStatus = async (schoolId: number,
 
 
 export const getUpdateTeacherStatusMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTeacherStatus>>, TError,{schoolId: number;teacherId: number;data: BodyType<UpdateStatusBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof updateTeacherStatus>>, TError,{schoolId: number;teacherId: number;data: BodyType<UpdateStatusBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTeacherStatus>>, TError,{schoolId: number;teacherId: number;data: BodyType<TeacherStatusUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateTeacherStatus>>, TError,{schoolId: number;teacherId: number;data: BodyType<TeacherStatusUpdate>}, TContext> => {
 
 const mutationKey = ['updateTeacherStatus'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -2917,7 +2917,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateTeacherStatus>>, {schoolId: number;teacherId: number;data: BodyType<UpdateStatusBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateTeacherStatus>>, {schoolId: number;teacherId: number;data: BodyType<TeacherStatusUpdate>}> = (props) => {
           const {schoolId,teacherId,data} = props ?? {};
 
           return  updateTeacherStatus(schoolId,teacherId,data,requestOptions)
@@ -2931,18 +2931,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type UpdateTeacherStatusMutationResult = NonNullable<Awaited<ReturnType<typeof updateTeacherStatus>>>
-    export type UpdateTeacherStatusMutationBody = BodyType<UpdateStatusBody>
+    export type UpdateTeacherStatusMutationBody = BodyType<TeacherStatusUpdate>
     export type UpdateTeacherStatusMutationError = ErrorType<unknown>
 
     /**
  * @summary Activate or deactivate a teacher
  */
 export const useUpdateTeacherStatus = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTeacherStatus>>, TError,{schoolId: number;teacherId: number;data: BodyType<UpdateStatusBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateTeacherStatus>>, TError,{schoolId: number;teacherId: number;data: BodyType<TeacherStatusUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof updateTeacherStatus>>,
         TError,
-        {schoolId: number;teacherId: number;data: BodyType<UpdateStatusBody>},
+        {schoolId: number;teacherId: number;data: BodyType<TeacherStatusUpdate>},
         TContext
       > => {
       return useMutation(getUpdateTeacherStatusMutationOptions(options));
@@ -3037,14 +3037,14 @@ export const getUpdateSchoolSettingsUrl = (schoolId: number,) => {
  * @summary Update school settings
  */
 export const updateSchoolSettings = async (schoolId: number,
-    updateSchoolSettingsBody: UpdateSchoolSettingsBody, options?: RequestInit): Promise<SchoolSettings> => {
+    schoolSettingsUpdate: SchoolSettingsUpdate, options?: RequestInit): Promise<SchoolSettings> => {
 
   return customFetch<SchoolSettings>(getUpdateSchoolSettingsUrl(schoolId),
   {
     ...options,
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(updateSchoolSettingsBody)
+    body: JSON.stringify(schoolSettingsUpdate)
   }
 );}
 
@@ -3053,8 +3053,8 @@ export const updateSchoolSettings = async (schoolId: number,
 
 
 export const getUpdateSchoolSettingsMutationOptions = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSchoolSettings>>, TError,{schoolId: number;data: BodyType<UpdateSchoolSettingsBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof updateSchoolSettings>>, TError,{schoolId: number;data: BodyType<UpdateSchoolSettingsBody>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSchoolSettings>>, TError,{schoolId: number;data: BodyType<SchoolSettingsUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateSchoolSettings>>, TError,{schoolId: number;data: BodyType<SchoolSettingsUpdate>}, TContext> => {
 
 const mutationKey = ['updateSchoolSettings'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -3066,7 +3066,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateSchoolSettings>>, {schoolId: number;data: BodyType<UpdateSchoolSettingsBody>}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateSchoolSettings>>, {schoolId: number;data: BodyType<SchoolSettingsUpdate>}> = (props) => {
           const {schoolId,data} = props ?? {};
 
           return  updateSchoolSettings(schoolId,data,requestOptions)
@@ -3080,18 +3080,18 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type UpdateSchoolSettingsMutationResult = NonNullable<Awaited<ReturnType<typeof updateSchoolSettings>>>
-    export type UpdateSchoolSettingsMutationBody = BodyType<UpdateSchoolSettingsBody>
+    export type UpdateSchoolSettingsMutationBody = BodyType<SchoolSettingsUpdate>
     export type UpdateSchoolSettingsMutationError = ErrorType<unknown>
 
     /**
  * @summary Update school settings
  */
 export const useUpdateSchoolSettings = <TError = ErrorType<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSchoolSettings>>, TError,{schoolId: number;data: BodyType<UpdateSchoolSettingsBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateSchoolSettings>>, TError,{schoolId: number;data: BodyType<SchoolSettingsUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
         Awaited<ReturnType<typeof updateSchoolSettings>>,
         TError,
-        {schoolId: number;data: BodyType<UpdateSchoolSettingsBody>},
+        {schoolId: number;data: BodyType<SchoolSettingsUpdate>},
         TContext
       > => {
       return useMutation(getUpdateSchoolSettingsMutationOptions(options));

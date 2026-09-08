@@ -129,7 +129,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateSchoolBody"
+              $ref: "#/components/schemas/SchoolInput"
       responses:
         "201":
           description: School created
@@ -171,7 +171,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateSchoolBody"
+              $ref: "#/components/schemas/SchoolUpdate"
       responses:
         "200":
           description: Updated school
@@ -196,7 +196,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateSchoolStatusBody"
+              $ref: "#/components/schemas/SchoolStatusUpdate"
       responses:
         "200":
           description: Updated
@@ -252,7 +252,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateSubscriptionBody"
+              $ref: "#/components/schemas/SubscriptionUpdate"
       responses:
         "200":
           description: Updated subscription
@@ -330,7 +330,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateStudentBody"
+              $ref: "#/components/schemas/StudentInput"
       responses:
         "201":
           description: Student created
@@ -382,7 +382,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateStudentBody"
+              $ref: "#/components/schemas/StudentUpdate"
       responses:
         "200":
           description: Updated student
@@ -445,7 +445,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateClassBody"
+              $ref: "#/components/schemas/ClassInput"
       responses:
         "201":
           description: Class created
@@ -519,7 +519,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MarkAttendanceBody"
+              $ref: "#/components/schemas/AttendanceInput"
       responses:
         "200":
           description: Attendance marked
@@ -546,7 +546,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OverrideAttendanceBody"
+              $ref: "#/components/schemas/AttendanceOverride"
       responses:
         "200":
           description: Overridden
@@ -589,7 +589,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateFeeSettingsBody"
+              $ref: "#/components/schemas/FeeSettingsUpdate"
       responses:
         "200":
           description: Updated fee settings
@@ -643,7 +643,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RecordPaymentBody"
+              $ref: "#/components/schemas/PaymentInput"
       responses:
         "201":
           description: Payment recorded
@@ -693,7 +693,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateSaleBody"
+              $ref: "#/components/schemas/SaleInput"
       responses:
         "201":
           description: Sale created
@@ -743,7 +743,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateExpenditureBody"
+              $ref: "#/components/schemas/ExpenditureInput"
       responses:
         "201":
           description: Expenditure created
@@ -835,7 +835,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateTeacherBody"
+              $ref: "#/components/schemas/TeacherInput"
       responses:
         "201":
           description: Teacher created
@@ -865,7 +865,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateStatusBody"
+              $ref: "#/components/schemas/TeacherStatusUpdate"
       responses:
         "200":
           description: Updated
@@ -908,7 +908,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateSchoolSettingsBody"
+              $ref: "#/components/schemas/SchoolSettingsUpdate"
       responses:
         "200":
           description: Updated settings
@@ -1081,7 +1081,7 @@ components:
           nullable: true
       required: [id, name, contactEmail, status, createdAt]
 
-    CreateSchoolBody:
+    SchoolInput:
       type: object
       properties:
         name:
@@ -1103,7 +1103,7 @@ components:
           enum: [basic, pro, enterprise]
       required: [name, contactEmail, adminUsername, adminPassword, adminName, plan]
 
-    UpdateSchoolBody:
+    SchoolUpdate:
       type: object
       properties:
         name:
@@ -1115,7 +1115,7 @@ components:
         address:
           type: string
 
-    UpdateSchoolStatusBody:
+    SchoolStatusUpdate:
       type: object
       properties:
         status:
@@ -1168,7 +1168,7 @@ components:
           type: number
       required: [id, schoolId, plan, billingCycle, status, startDate, expiryDate, amount]
 
-    UpdateSubscriptionBody:
+    SubscriptionUpdate:
       type: object
       properties:
         plan:
@@ -1267,7 +1267,7 @@ components:
           nullable: true
       required: [id, schoolId, name, studentNumber, category, status, createdAt]
 
-    CreateStudentBody:
+    StudentInput:
       type: object
       properties:
         name:
@@ -1291,7 +1291,7 @@ components:
           type: string
       required: [name, studentNumber, category]
 
-    UpdateStudentBody:
+    StudentUpdate:
       type: object
       properties:
         name:
@@ -1340,7 +1340,7 @@ components:
           format: date-time
       required: [id, schoolId, name, studentCount, createdAt]
 
-    CreateClassBody:
+    ClassInput:
       type: object
       properties:
         name:
@@ -1377,7 +1377,7 @@ components:
           nullable: true
       required: [id, schoolId, studentId, studentName, date, status, markedViaPayment, overridden]
 
-    MarkAttendanceBody:
+    AttendanceInput:
       type: object
       properties:
         date:
@@ -1398,7 +1398,7 @@ components:
             required: [studentId, status]
       required: [date, records]
 
-    OverrideAttendanceBody:
+    AttendanceOverride:
       type: object
       properties:
         studentId:
@@ -1435,7 +1435,7 @@ components:
           format: date-time
       required: [id, schoolId, schoolFee, busFee, scholarshipDiscount, staffChildDiscount, termBillingEnabled]
 
-    UpdateFeeSettingsBody:
+    FeeSettingsUpdate:
       type: object
       properties:
         schoolFee:
@@ -1476,7 +1476,7 @@ components:
           format: date-time
       required: [id, schoolId, studentId, studentName, amount, paymentDate, paymentType, createdAt]
 
-    RecordPaymentBody:
+    PaymentInput:
       type: object
       properties:
         studentId:
@@ -1565,7 +1565,7 @@ components:
           format: date-time
       required: [id, schoolId, description, amount, saleDate, createdAt]
 
-    CreateSaleBody:
+    SaleInput:
       type: object
       properties:
         description:
@@ -1601,7 +1601,7 @@ components:
           format: date-time
       required: [id, schoolId, description, amount, expenditureDate, createdAt]
 
-    CreateExpenditureBody:
+    ExpenditureInput:
       type: object
       properties:
         description:
@@ -1641,7 +1641,7 @@ components:
           format: date-time
       required: [id, schoolId, name, status, createdAt]
 
-    CreateTeacherBody:
+    TeacherInput:
       type: object
       properties:
         name:
@@ -1654,7 +1654,7 @@ components:
           type: string
       required: [name]
 
-    UpdateStatusBody:
+    TeacherStatusUpdate:
       type: object
       properties:
         status:
@@ -1688,7 +1688,7 @@ components:
           nullable: true
       required: [schoolId, schoolName, contactEmail]
 
-    UpdateSchoolSettingsBody:
+    SchoolSettingsUpdate:
       type: object
       properties:
         schoolName:
