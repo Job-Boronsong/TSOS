@@ -35,10 +35,8 @@ interface ChangePasswordPageProps {
 }
 
 export default function ChangePasswordPage({ forced = false }: ChangePasswordPageProps) {
-  const [, setLocation] = useLocation();
   const { session } = useAuth();
   const { toast } = useToast();
-  const queryClient = useQueryClient();
   const [isPending, setIsPending] = useState(false);
 
   const forcedForm = useForm<ForcedValues>({
