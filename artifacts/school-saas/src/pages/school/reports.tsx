@@ -23,10 +23,10 @@ export default function Reports({ params }: Props) {
   const { schoolSlug } = params;
   const schoolId = useSchoolId();
   const today = format(new Date(), "yyyy-MM-dd");
-  const { data: summary } = useGetFinanceSummary(parseInt(schoolId));
-  const { data: students } = useListStudents(parseInt(schoolId));
-  const { data: teachers } = useListTeachers(parseInt(schoolId));
-  const { data: todayAttendance } = useListAttendance(parseInt(schoolId), { date: today });
+  const { data: summary } = useGetFinanceSummary(schoolId);
+  const { data: students } = useListStudents(schoolId);
+  const { data: teachers } = useListTeachers(schoolId);
+  const { data: todayAttendance } = useListAttendance(schoolId, { date: today });
   const expenditures = useLocalExpenditures(schoolId);
 
   const activeStudents = students?.filter(s => s.status === "active").length ?? 0;

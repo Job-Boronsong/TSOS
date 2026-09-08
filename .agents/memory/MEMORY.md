@@ -1,2 +1,3 @@
 - [Dependency audit workflow](dependency-audit-workflow.md) — Re-scan after resolving lockfile changes; advisories can emerge only after the first remediation pass.
+- [API contract generation compatibility](api-contract-generation-compatibility.md) — Current Orval regeneration conflicts with the workspace's Node and Zod versions; preserve generated output until aligned.
 - [VPS npm registry resilience](vps-npm-registry-resilience.md) — Production Docker builds need serialized pnpm metadata checks and a persistent BuildKit cache on the VPS.

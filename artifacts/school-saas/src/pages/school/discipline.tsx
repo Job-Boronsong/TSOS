@@ -138,7 +138,7 @@ export default function DisciplinePage({ params }: Props) {
   });
 
   return (
-    <SchoolAdminLayout params={params}>
+    <SchoolAdminLayout schoolSlug={params.schoolSlug}>
       <div className="p-6 space-y-6">
         <div className="flex items-start justify-between">
           <div>

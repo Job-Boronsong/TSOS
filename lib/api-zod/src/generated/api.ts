@@ -894,6 +894,7 @@ export const UpdateSchoolSettingsBody = zod.object({
   contactPhone: zod.string().optional(),
   address: zod.string().optional(),
   academicYear: zod.string().optional(),
+  logoUrl: zod.string().optional(),
   themeColor: zod.string().optional(),
 });
 

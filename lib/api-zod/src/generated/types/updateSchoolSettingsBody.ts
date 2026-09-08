@@ -12,5 +12,6 @@ export interface UpdateSchoolSettingsBody {
   contactPhone?: string;
   address?: string;
   academicYear?: string;
+  logoUrl?: string;
   themeColor?: string;
 }

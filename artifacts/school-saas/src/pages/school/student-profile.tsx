@@ -429,7 +429,7 @@ export default function StudentProfile({ params }: Props) {
                   <p className="text-sm text-muted-foreground text-center py-6">No scores recorded yet.</p>
                 ) : (
                   <div className="space-y-5">
-                    {Object.entries(scoresByTerm).sort((a, b) => b[0].localeCompare(a[0])).map(([termKey, termScores]) => {
+                    {(Object.entries(scoresByTerm) as [string, any[]][]).sort((a, b) => b[0].localeCompare(a[0])).map(([termKey, termScores]) => {
                       const avg = termScores.length > 0
                         ? termScores.reduce((s, sc) => s + Number(sc.totalScore ?? sc.score ?? 0), 0) / termScores.length
                         : 0;

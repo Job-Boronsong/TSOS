@@ -1701,6 +1701,8 @@ components:
           type: string
         academicYear:
           type: string
+        logoUrl:
+          type: string
         themeColor:
           type: string
 

@@ -124,7 +124,7 @@ export default function FeedingPage({ params }: Props) {
   const unmarked = students.filter(s => !records[s.id]).length;
 
   return (
-    <SchoolAdminLayout params={params}>
+    <SchoolAdminLayout schoolSlug={params.schoolSlug}>
       <div className="p-6 space-y-6">
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2"><UtensilsCrossed className="w-6 h-6" /> Feeding &amp; Canteen</h1>

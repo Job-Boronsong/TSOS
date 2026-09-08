@@ -108,7 +108,14 @@ export default function Login() {
         return;
       }
 
-      let data: Record<string, unknown> = {};
+      let data: {
+        error?: string;
+        schoolSlug?: string | null;
+        user?: {
+          mustChangePassword?: boolean;
+          role?: string;
+        };
+      } = {};
       try {
         data = await res.json();
       } catch {
@@ -117,12 +124,12 @@ export default function Login() {
       }
 
       if (res.status === 423) {
-        setLockMsg((data.error as string) ?? "Account is locked. Please try again later.");
+        setLockMsg(data.error ?? "Account is locked. Please try again later.");
         return;
       }
 
       if (!res.ok) {
-        setErrorMsg((data.error as string) ?? "Invalid credentials");
+        setErrorMsg(data.error ?? "Invalid credentials");
         return;
       }
 
@@ -137,12 +144,12 @@ export default function Login() {
         return;
       }
 
-      const role = data.user?.role as string | undefined;
+      const role = data.user?.role;
       if (role === "super_admin") {
         setLocation("/super-admin");
       } else if (role === "school_admin" || role === "head_teacher" || role === "finance_officer") {
         // Prefer slug from login response, then from the freshly-fetched /auth/me
-        let slug = data.schoolSlug as string | null | undefined;
+        let slug = data.schoolSlug;
         if (!slug) {
           const meData = queryClient.getQueryData<{ school?: { slug?: string } }>(getGetMeQueryKey());
           slug = meData?.school?.slug ?? null;

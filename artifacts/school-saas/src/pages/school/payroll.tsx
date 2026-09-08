@@ -203,7 +203,7 @@ export default function PayrollPage({ params }: Props) {
   const gross = (p: typeof profileForm) => (Number(p.basicSalary)||0) + (Number(p.housingAllowance)||0) + (Number(p.transportAllowance)||0) + (Number(p.otherAllowances)||0);
 
   return (
-    <SchoolAdminLayout params={params}>
+    <SchoolAdminLayout schoolSlug={params.schoolSlug}>
       <div className="p-6 space-y-6">
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2"><Banknote className="w-6 h-6" /> Staff Payroll</h1>
