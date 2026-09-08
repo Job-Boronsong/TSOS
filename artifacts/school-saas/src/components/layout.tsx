@@ -17,7 +17,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { LogOut, LayoutDashboard, Building2, Users, BookOpen, CheckSquare, DollarSign, FileText, Settings, BarChart2, Clock, CalendarDays, UserCheck, Megaphone, TrendingUp, UtensilsCrossed, Banknote, ShieldAlert, GraduationCap, UserCog, GraduationCap as TeacherIcon, Package } from "lucide-react";
+import { LogOut, LayoutDashboard, Building2, Users, BookOpen, CheckSquare, DollarSign, FileText, Settings, BarChart2, Clock, CalendarDays, UserCheck, Megaphone, TrendingUp, UtensilsCrossed, Banknote, ShieldAlert, GraduationCap, UserCog, GraduationCap as TeacherIcon, Package, ScrollText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { SyncStatus } from "./sync-status";
@@ -160,6 +160,7 @@ export function SchoolAdminLayout({ children, schoolSlug }: { children: ReactNod
   const { logout, session } = useAuth();
   const { toast } = useToast();
   const [mouDismissed, setMouDismissed] = useState(false);
+  const [mouAcceptedInSession, setMouAcceptedInSession] = useState(false);
   const numericSchoolId = (session?.user as any)?.schoolId ?? null;
   const slug = schoolSlug || (session as any)?.school?.slug || "";
 
@@ -210,8 +211,9 @@ export function SchoolAdminLayout({ children, schoolSlug }: { children: ReactNod
 
   const schoolName = (session as any)?.school?.name ?? "School";
   const schoolLogoUrl = (session as any)?.school?.logoUrl as string | null | undefined;
-  const mouAcceptedAt = (session?.user as any)?.mouAcceptedAt;
+  const mouAcceptedAt = (session?.user as any)?.mouAcceptedAt || mouAcceptedInSession;
   const showMouDialog = session && !mouAcceptedAt && !mouDismissed;
+  const showMouReminder = role === "school_admin" && !mouAcceptedAt && mouDismissed;
 
   return (
     <>
@@ -279,12 +281,37 @@ export function SchoolAdminLayout({ children, schoolSlug }: { children: ReactNod
             </span>
           </header>
           <div className="flex-1 p-6 lg:p-8">
+            {showMouReminder && (
+              <div
+                className="mb-6 flex flex-col gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-950 sm:flex-row sm:items-center sm:justify-between"
+                role="status"
+              >
+                <div className="flex items-start gap-3">
+                  <ScrollText className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+                  <div>
+                    <p className="text-sm font-semibold">Agreement pending</p>
+                    <p className="text-sm text-amber-800">
+                      Your school’s Memorandum of Understanding has not been accepted yet.
+                    </p>
+                  </div>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="shrink-0 border-amber-300 bg-white text-amber-950 hover:bg-amber-100 hover:text-amber-950"
+                  onClick={() => setMouDismissed(false)}
+                >
+                  Review agreement
+                </Button>
+              </div>
+            )}
             {children}
           </div>
         </SidebarInset>
       </SidebarProvider>
       <MouDialog
         open={!!showMouDialog}
+        onAccepted={() => setMouAcceptedInSession(true)}
         onOpenChange={(open) => {
           if (!open) setMouDismissed(true);
         }}

@@ -10,9 +10,10 @@ import { getGetMeQueryKey } from "@workspace/api-client-react";
 interface MouDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onAccepted?: () => void;
 }
 
-export function MouDialog({ open, onOpenChange }: MouDialogProps) {
+export function MouDialog({ open, onOpenChange, onAccepted }: MouDialogProps) {
   const [scrolledToBottom, setScrolledToBottom] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [accepting, setAccepting] = useState(false);
@@ -45,6 +46,7 @@ export function MouDialog({ open, onOpenChange }: MouDialogProps) {
       });
       if (!res.ok) throw new Error("Failed to record acceptance");
       await queryClient.invalidateQueries({ queryKey: getGetMeQueryKey() });
+      onAccepted?.();
       toast({ title: "Terms accepted", description: "Welcome to the Torrential School Operations Suite." });
     } catch {
       toast({ variant: "destructive", title: "Error", description: "Could not save acceptance. Please try again." });
