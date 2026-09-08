@@ -282,13 +282,13 @@ export default function Teachers({ params }: Props) {
 
   const handleCopy = async () => {
     if (!credentials) return;
-    const loginUrl = `${window.location.origin}/teacher-login?school=${schoolSlug}`;
-    const text = `Username: ${credentials.username}\nPassword: ${credentials.password}\nLogin URL: ${loginUrl}`;
+    const text = `Username: ${credentials.username}\nPassword: ${credentials.password}\nLogin URL: ${teacherPortalUrl}`;
     await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const teacherPortalUrl = `${window.location.origin}/teacher-login?school=${schoolSlug}`;
   const credTeacher = (teachers ?? []).find(t => t.id === credDialogTeacherId);
   const editNonJhsClasses = editClasses.filter(c => c.level !== "jhs");
 
@@ -676,7 +676,12 @@ export default function Teachers({ params }: Props) {
         <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800">
           <p className="font-medium mb-1">Teacher Portal</p>
           <p>Teachers log in at{" "}
-            <code className="bg-blue-100 px-1 rounded break-all">/teacher-login?school={schoolSlug}</code>{" "}
+            <a
+              href={teacherPortalUrl}
+              className="bg-blue-100 px-1 rounded break-all font-mono underline underline-offset-2"
+            >
+              {teacherPortalUrl}
+            </a>{" "}
             using their generated credentials.
             They can view their assigned students, enter scores, and generate terminal report cards.
             All new accounts require a password change on first login.</p>
