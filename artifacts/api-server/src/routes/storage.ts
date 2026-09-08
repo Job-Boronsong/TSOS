@@ -1,4 +1,5 @@
 import express, { Router, type IRouter, type Request, type Response } from "express";
+import type { File } from "@google-cloud/storage";
 import { Readable } from "stream";
 import { createObjectStorageService, ObjectNotFoundError } from "../lib/objectStorageFactory";
 import { ObjectStorageVpsService } from "../lib/objectStorageVps";
@@ -8,6 +9,27 @@ void ObjectPermission;
 
 const router: IRouter = Router();
 const objectStorageService = createObjectStorageService();
+
+type VpsObjectRef = { bucket: string; key: string };
+type StorageObjectRef = File | VpsObjectRef;
+
+function isVpsObjectRef(ref: StorageObjectRef): ref is VpsObjectRef {
+  return "key" in ref && typeof ref.key === "string" && typeof ref.bucket === "string";
+}
+
+async function downloadStorageObject(ref: StorageObjectRef): Promise<globalThis.Response> {
+  if (objectStorageService instanceof ObjectStorageVpsService) {
+    if (!isVpsObjectRef(ref)) {
+      throw new Error("VPS storage returned an invalid object reference");
+    }
+    return objectStorageService.downloadObject(ref);
+  }
+
+  if (isVpsObjectRef(ref)) {
+    throw new Error("Replit storage returned an invalid object reference");
+  }
+  return objectStorageService.downloadObject(ref);
+}
 
 /**
  * GET /storage/health
@@ -169,7 +191,7 @@ router.get("/storage/public-objects/*filePath", async (req: Request, res: Respon
       return;
     }
 
-    const response = await objectStorageService.downloadObject(file);
+    const response = await downloadStorageObject(file);
 
     res.status(response.status);
     response.headers.forEach((value, key) => res.setHeader(key, value));
@@ -215,7 +237,7 @@ router.get("/storage/objects/*path", async (req: Request, res: Response) => {
     //   return;
     // }
 
-    const response = await objectStorageService.downloadObject(objectFile);
+    const response = await downloadStorageObject(objectFile);
 
     res.status(response.status);
     response.headers.forEach((value, key) => res.setHeader(key, value));

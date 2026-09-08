@@ -1,0 +1,21 @@
+FROM node:24-slim
+
+RUN corepack enable && corepack prepare pnpm@10.26.1 --activate
+ENV NODE_ENV=development \
+    npm_config_production=false \
+    npm_config_omit= \
+    npm_config_fetch_retries=5 \
+    npm_config_fetch_retry_factor=2 \
+    npm_config_fetch_retry_mintimeout=10000 \
+    npm_config_fetch_retry_maxtimeout=120000 \
+    npm_config_fetch_timeout=300000
+WORKDIR /app
+
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.base.json tsconfig.json ./
+COPY lib/ lib/
+COPY artifacts/ artifacts/
+COPY scripts/ scripts/
+RUN --mount=type=cache,id=tsos-pnpm-store,target=/root/.local/share/pnpm/store,sharing=locked \
+    pnpm install --frozen-lockfile --ignore-scripts --prod=false --network-concurrency=4
+
+CMD ["pnpm", "run", "typecheck"]

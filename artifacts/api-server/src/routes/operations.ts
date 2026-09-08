@@ -1045,7 +1045,7 @@ router.get("/schools/:schoolId/insights/teacher-performance", async (req, res): 
 
     // Students under this teacher
     const homeroomStudentIds = new Set(activeStudents.filter(s => homeroomClasses.some(c => c.id === s.classId)).map(s => s.id));
-    const jhsStudentIds = new Set(activeStudents.filter(s => jhsClassIds.includes(s.classId)).map(s => s.id));
+    const jhsStudentIds = new Set(activeStudents.filter(s => s.classId !== null && jhsClassIds.includes(s.classId)).map(s => s.id));
     const totalStudentIds = new Set([...homeroomStudentIds, ...jhsStudentIds]);
 
     // Scores attributed to this teacher

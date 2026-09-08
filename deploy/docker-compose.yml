@@ -1,4 +1,10 @@
 services:
+  preflight:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.preflight
+    restart: no
+
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped

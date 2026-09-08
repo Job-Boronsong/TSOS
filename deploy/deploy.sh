@@ -57,14 +57,20 @@ echo "     PAYSTACK_SECRET_KEY and PAYSTACK_PUBLIC_KEY (from dashboard.paystack.
 echo ""
 read -r -p "  Press ENTER when ready (or Ctrl+C to cancel)... "
 
-# ── 3. Build Docker images ─────────────────────────────────────────────────
+# ── 3. Run repository preflight ────────────────────────────────────────────
+echo ""
+echo "▶ Running repository typecheck..."
+cd "$PROJECT_ROOT"
+$COMPOSE run --rm -T --build preflight
+echo "  ✓ All workspace services passed typecheck"
+
+# ── 4. Build Docker images ─────────────────────────────────────────────────
 echo ""
 echo "▶ Building Docker images (may take 5-10 min on first run)..."
-cd "$PROJECT_ROOT"
 $COMPOSE build api web migrate
 echo "  ✓ Images built"
 
-# ── 4. Start infrastructure ────────────────────────────────────────────────
+# ── 5. Start infrastructure ────────────────────────────────────────────────
 echo ""
 echo "▶ Starting database and storage services..."
 $COMPOSE up -d postgres minio
@@ -75,19 +81,19 @@ sleep 15
 $COMPOSE run --rm minio-init
 echo "  ✓ Infrastructure ready"
 
-# ── 5. Run database migrations ────────────────────────────────────────────
+# ── 6. Run database migrations ────────────────────────────────────────────
 echo ""
 echo "▶ Running database migrations..."
 $COMPOSE run --rm migrate
 echo "  ✓ Migrations applied"
 
-# ── 6. Start app services ─────────────────────────────────────────────────
+# ── 7. Start app services ─────────────────────────────────────────────────
 echo ""
 echo "▶ Starting API and web services..."
 $COMPOSE up -d api web
 echo "  ✓ App services started (API on 127.0.0.1:8080, web on 127.0.0.1:8082)"
 
-# ── 7. Configure system nginx ─────────────────────────────────────────────
+# ── 8. Configure system nginx ─────────────────────────────────────────────
 echo ""
 echo "▶ Writing nginx site config for $DOMAIN..."
 cat > "$NGINX_CONF" <<NGINX
@@ -108,14 +114,14 @@ fi
 nginx -t && systemctl reload nginx
 echo "  ✓ Nginx configured for $DOMAIN"
 
-# ── 8. Obtain SSL certificate ─────────────────────────────────────────────
+# ── 9. Obtain SSL certificate ─────────────────────────────────────────────
 echo ""
 echo "▶ Obtaining SSL certificate from Let's Encrypt..."
 echo "  (Port 80 must be reachable from the internet)"
 certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos --email "admin@$DOMAIN" --redirect
 echo "  ✓ SSL certificate obtained and nginx updated to HTTPS"
 
-# ── 9. Write the full TSOS nginx proxy config ─────────────────────────────
+# ── 10. Write the full TSOS nginx proxy config ────────────────────────────
 echo ""
 echo "▶ Writing full TSOS reverse proxy config..."
 # Certbot already added SSL — we just append the proxy locations

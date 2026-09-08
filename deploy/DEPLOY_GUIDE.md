@@ -82,10 +82,11 @@ chmod +x deploy/deploy.sh
 The script will:
 1. Create a `.env` file with auto-generated secure passwords
 2. Ask you to fill in your Paystack keys
-3. Build the Docker images (~5 min on first run)
-4. Get a free SSL certificate from Let's Encrypt
-5. Run database migrations
-6. Start everything
+3. Run the repository-wide `pnpm run typecheck` preflight for every service in Docker
+4. Build the Docker images (~5 min on first run)
+5. Get a free SSL certificate from Let's Encrypt
+6. Run database migrations
+7. Start everything
 
 ---
 
@@ -142,8 +143,7 @@ docker compose -f deploy/docker-compose.yml down
 
 # Update to latest code
 git pull
-docker compose -f deploy/docker-compose.yml build
-docker compose -f deploy/docker-compose.yml up -d
+./deploy/update.sh
 ```
 
 ### Backups

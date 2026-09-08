@@ -6,7 +6,16 @@ node_modules
 # Build output is generated inside the image.
 dist
 **/dist
+*.tsbuildinfo
+**/*.tsbuildinfo
 
 # Git metadata is not needed by the application images.
 .git
 .gitignore
+
+# Environment files can contain live deployment credentials and must never
+# enter a Docker build context or image layer.
+.env
+.env.*
+**/.env
+**/.env.*
