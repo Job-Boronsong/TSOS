@@ -79,8 +79,8 @@ export function MouDialog({ open, onOpenChange, onAccepted }: MouDialogProps) {
         >
           <div className="px-6 py-4 text-sm leading-relaxed space-y-4 text-foreground">
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <p className="font-semibold text-blue-900">Document Reference: TSOS-MOU-2026</p>
-              <p className="text-blue-700 text-xs">Effective Date: 1st May, 2026 · Issued by: Torrential Technologies</p>
+              <p className="font-semibold text-blue-900">Document Reference: TSOS-MOU-2026-v1.1</p>
+              <p className="text-blue-700 text-xs">Effective Date: 8th September, 2026 · Issued by: Torrential Technologies</p>
             </div>
 
             <h3 className="font-bold text-base">PREAMBLE</h3>
@@ -100,12 +100,25 @@ export function MouDialog({ open, onOpenChange, onAccepted }: MouDialogProps) {
 
             <h3 className="font-bold text-base">PART 2 — SUBSCRIPTION AND PAYMENT</h3>
             <p>
-              Access is provided on a prepaid monthly subscription basis. A 5% discount applies when subscribing for 12 months or more.
-              Payments are processed via <strong>Paystack</strong>. A 3-day grace period applies after expiry.
+              Access is provided on a prepaid, non-auto-renewing monthly subscription basis. Where offered, the standard free trial
+              lasts <strong>14 days</strong>, includes full platform access, and requires no card. Schools may purchase any whole number
+              of months from one month upward. The base monthly rate is set by the platform administrator and displayed in
+              <strong> Ghana Cedis (GHS)</strong> before payment.
             </p>
             <p>
-              <strong>Subscription renewal runs from the payment date.</strong> Upon renewal, the new subscription period starts
-              from the date of payment and extends for the number of months paid, regardless of the previous expiry date.
+              The standard rate applies for 1–11 months and a <strong>5% discount</strong> applies for 12 months or more.
+              A School-specific custom discount may replace the standard duration discount where assigned by the Provider.
+              Payments are processed via <strong>Paystack</strong>. The Paystack processing charge shown at checkout—currently calculated
+              using 1.5% plus GHS 0.50—is payable by the School and is itemised separately from the subscription amount.
+            </p>
+            <p>
+              If renewal occurs before the current subscription expires, purchased months are added after the existing expiry date.
+              If renewal occurs after expiry, the new period starts when payment is confirmed. A <strong>3-day grace period</strong>
+              applies after expiry, after which access is suspended until renewal.
+            </p>
+            <p>
+              Cancellation stops future renewal but does not end access immediately. Access continues through the paid expiry date
+              and the 3-day grace period, and the subscription may be restored by renewing.
               Fees are non-refundable except for verified duplicate payments or extended platform downtime caused by the Provider (7+ consecutive days).
               The Provider will give 30 days' notice of any price changes.
             </p>
@@ -192,7 +205,7 @@ export function MouDialog({ open, onOpenChange, onAccepted }: MouDialogProps) {
             </div>
 
             <p className="text-xs text-muted-foreground italic text-center pb-4">
-              Document Version 1.0 · Effective May 2026 · Torrential Technologies
+              Document Version 1.1 · Effective 8th September 2026 · Torrential Technologies
             </p>
           </div>
         </div>

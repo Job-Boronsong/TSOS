@@ -1,8 +1,8 @@
 # TORRENTIAL SCHOOL OPERATIONS SUITE (TSOS)
 ## Terms and Conditions — Memorandum of Understanding
 
-**Document Reference:** TSOS-MOU-2026  
-**Effective Date:** 1st May, 2026  
+**Document Reference:** TSOS-MOU-2026-v1.1
+**Effective Date:** 8th September, 2026
 **Issued by:** Torrential Technologies
 
 ---
@@ -70,19 +70,24 @@ The following are outside the scope of this Agreement unless separately arranged
 ## PART THREE — SUBSCRIPTION AND PAYMENT
 
 ### 3.1 Subscription Model
-Access to the TSOS platform is provided on a prepaid subscription basis. The School selects the number of months at onboarding and renews as needed.
+Access to the TSOS platform is provided on a prepaid, non-auto-renewing monthly subscription basis. The School selects and pays for one or more whole months at a time and renews as needed.
+
+Where a free trial is offered, the standard trial period is **14 days** with full access to the platform and no card required. No subscription fee is charged during the trial. A different trial period may apply where agreed in writing with the School. At the end of the trial, the School must purchase a paid subscription to continue uninterrupted access.
 
 ### 3.2 Pricing
 | Duration | Discount |
 |---|---|
-| 1–2 months | Standard rate |
-| 3–6 months | 5% discount |
-| 7+ months | 10% discount |
+| 1–11 months | Standard monthly rate |
+| 12 months or more | 5% discount |
 
-The monthly subscription fee is set by the platform administrator and displayed at the point of purchase. Prices are denominated in **Ghana Cedis (GHS)** unless otherwise stated.
+The base monthly subscription fee is set by the platform administrator and displayed before payment. Prices are denominated in **Ghana Cedis (GHS)** unless otherwise stated.
+
+The Provider may assign a School a custom discount. Where a custom discount is assigned, that discount replaces the standard duration-based discount and is displayed before payment.
 
 ### 3.3 Payment Method
 Payments are processed securely through **Paystack**. By initiating a payment, the School agrees to Paystack's terms and conditions. The Provider does not store card details.
+
+The School is responsible for the Paystack transaction processing charge displayed at checkout. The current checkout calculation applies Paystack's stated **1.5% plus GHS 0.50** charge through a gross-up calculation so that the subscription amount is received net of the processing charge. The subscription amount, processing charge, and total amount payable are shown separately before payment.
 
 ### 3.4 Subscription Validity and Grace Period
 - Subscription starts from the activation date and runs for the paid duration.
@@ -90,7 +95,13 @@ Payments are processed securely through **Paystack**. By initiating a payment, t
 - After the grace period, access is suspended. Data is retained for **90 days** from suspension before permanent deletion.
 
 ### 3.5 Renewal Date
-**Subscription renewal runs from the payment date.** Upon renewal, the new subscription period starts from the date of payment and extends for the number of months paid, regardless of when the previous subscription expired. Schools are encouraged to renew promptly to avoid service interruption.
+Subscriptions do not renew automatically. The School must initiate each renewal and may select any whole number of months from one month upward.
+
+- If the School renews before its current subscription expires, the purchased months are added after the current expiry date so that unused paid time is preserved.
+- If the School renews after its subscription has expired, the new subscription period starts from the date payment is confirmed.
+- The new expiry date is confirmed after successful payment verification.
+
+Schools are encouraged to renew promptly to avoid service interruption.
 
 ### 3.6 Refund Policy
 Subscription fees are non-refundable once access has been granted, except where:
@@ -99,7 +110,10 @@ Subscription fees are non-refundable once access has been granted, except where:
 
 Refund requests must be submitted in writing within 30 days of the billing date.
 
-### 3.7 Price Changes
+### 3.7 Cancellation and Non-Renewal
+The School may cancel its subscription or choose not to renew. Cancellation does not end access immediately: the School remains active until the current paid expiry date and then enters the 3-day grace period. Cancellation does not entitle the School to a refund for unused time. A cancelled subscription may be restored by purchasing a new renewal.
+
+### 3.8 Price Changes
 The Provider reserves the right to revise subscription pricing. Schools will be notified at least **30 days in advance** via in-platform notice or email. Ongoing subscriptions are unaffected until their next renewal.
 
 ---
@@ -245,7 +259,7 @@ Where the accepting administrator is not the Head of Institution, the School is 
 ## PART TEN — TERMINATION
 
 ### 10.1 Termination by the School
-The School may terminate this Agreement at any time by ceasing to renew its subscription. No refund is owed for the remaining subscription period.
+The School may terminate this Agreement by cancelling its subscription or ceasing to renew it. Access continues until the current paid expiry date, followed by the 3-day grace period, unless access is suspended earlier for a breach of this Agreement. No refund is owed for the remaining subscription period.
 
 ### 10.2 Termination by the Provider
 The Provider may suspend or terminate the School's access immediately and without refund if the School:
@@ -354,4 +368,4 @@ Date: ___________________________________
 
 *Torrential School Operations Suite — Empowering African Schools Through Technology*
 
-*Document Version 1.0 | Effective May 2026 | Issued by Torrential Technologies*
+*Document Version 1.1 | Effective 8th September 2026 | Issued by Torrential Technologies*
