@@ -1,3 +1,4 @@
 - [Dependency audit workflow](dependency-audit-workflow.md) — Re-scan after resolving lockfile changes; advisories can emerge only after the first remediation pass.
 - [VPS npm registry resilience](vps-npm-registry-resilience.md) — Production Docker builds need serialized pnpm metadata checks and a persistent BuildKit cache on the VPS.
 - [VPS typecheck preflight](vps-typecheck-preflight.md) — Rebuild the preflight image per update, exclude secrets and incremental metadata, and run Compose without a TTY.
+- [MinIO VPS image reuse](minio-vps-image-reuse.md) — Routine app updates should reuse the installed MinIO image rather than depend on its upstream binary download.

@@ -146,6 +146,10 @@ git pull
 ./deploy/update.sh
 ```
 
+Routine updates rebuild the migration, API, and web images, then restart only
+the TSOS API and web services. The existing MinIO storage image is reused and
+left running.
+
 ### Backups
 
 Back up your database regularly:
