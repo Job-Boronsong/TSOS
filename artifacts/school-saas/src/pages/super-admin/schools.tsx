@@ -28,6 +28,11 @@ function daysUntil(dateStr: string): number {
   return differenceInDays(parseISO(dateStr), new Date());
 }
 
+function matchesSchoolDeleteConfirmation(typed: string, schoolName: string | undefined): boolean {
+  if (!schoolName) return false;
+  return typed.trim().normalize("NFC") === schoolName.trim().normalize("NFC");
+}
+
 function subStatusBadge(sub: any) {
   if (!sub) return <Badge variant="outline" className="text-xs text-muted-foreground">No subscription</Badge>;
   const status = sub.subscriptionStatus ?? "active";
@@ -136,7 +141,7 @@ export default function SuperAdminSchools() {
   };
 
   const handleDeleteSchool = async () => {
-    if (!deleteSchool || deleteTyped !== deleteSchool.name) return;
+    if (!deleteSchool || !matchesSchoolDeleteConfirmation(deleteTyped, deleteSchool.name)) return;
     setDeleting(true);
     try {
       const res = await fetch(`/api/schools/${deleteSchool.id}`, {
@@ -825,12 +830,14 @@ export default function SuperAdminSchools() {
                 value={deleteTyped}
                 onChange={e => setDeleteTyped(e.target.value)}
                 placeholder={deleteSchool?.name}
+                autoComplete="off"
+                spellCheck={false}
               />
             </div>
             <Button
               variant="destructive"
               className="w-full"
-              disabled={deleteTyped !== deleteSchool?.name || deleting}
+              disabled={!matchesSchoolDeleteConfirmation(deleteTyped, deleteSchool?.name) || deleting}
               onClick={handleDeleteSchool}
             >
               {deleting ? "Deleting…" : "Permanently Delete School"}
